@@ -1,0 +1,72 @@
+body{
+    margin:0;
+    font-family: Arial;
+    background:white;
+    overflow:hidden;
+}
+
+.center{
+    display:flex;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.heart-btn{
+    font-size:90px;
+    border:none;
+    background:none;
+    cursor:pointer;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.2)}
+    100%{transform:scale(1)}
+}
+
+.memo{
+    margin-top:20px;
+}
+
+.text{
+    position:absolute;
+    top:45%;
+    width:100%;
+    text-align:center;
+    font-size:28px;
+    color:#d60000;
+    font-weight:bold;
+}
+
+.gallery{
+    position:absolute;
+    top:10%;
+    width:100%;
+    text-align:center;
+}
+
+.gallery img{
+    width:140px;
+    height:140px;
+    border-radius:20px;
+    margin:10px;
+    object-fit:cover;
+    animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+    100%{transform:translateY(0)}
+}
+
+.music-btn{
+    position:absolute;
+    bottom:20px;
+    right:20px;
+    font-size:20px;
+    padding:10px;
+}

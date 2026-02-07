@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon amour ❤️</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <canvas id="hearts"></canvas>
+
+    <!-- Musique -->
+    <audio id="music" loop>
+        <source src="{{ url_for('static', filename='music/love.mp3.mp3') }}">
+    </audio>
+
+    <!-- Photos -->
+    <div class="gallery">
+        <img src="{{ url_for('static', filename='images/photo1.JPG') }}">
+        <img src="{{ url_for('static', filename='images/photo2.JPG') }}">
+        <img src="{{ url_for('static', filename='images/photo3.JPG') }}">
+    </div>
+
+    <!-- Texte -->
+    <div class="text">
+        <h1 id="message"></h1>
+    </div>
+
+    <!-- Bouton musique -->
+    <button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+    <script src="{{ url_for('static', filename='js/hearts.js') }}"></script>
+
+<script>
+    const music = document.getElementById("music");
+
+    // démarre la musique quand on clique n'importe où
+    document.body.addEventListener("click", () => {
+        music.volume = 0.4;
+        music.play();
+    }, { once: true });
+
+    function toggleMusic(){
+        if(music.paused) music.play();
+        else music.pause();
+    }
+
+    const text = "Dieuna Lundy... Tu es mon bonheur, mon cœur, mon monde entier. C’est moi DON!!! Je t’aime pour toujours ❤️(KLIKE ANBA A DWAT POUW TANDE )";
+    let i = 0;
+
+    function typing(){
+        if(i < text.length){
+            document.getElementById("message").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, 50);
+        }
+    }
+
+    typing();
+</script>
+
+</body>
+</html>
